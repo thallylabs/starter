@@ -67,6 +67,31 @@ updates unchanged framework-owned files, preserves user-owned files, and stops
 for manual review when those contracts overlap. The command is a dry run until
 you pass `--apply`.
 
+### Review a CI update
+
+Releases can opt specific CI files into byte-for-byte comparison with your
+recorded starter. The updater can refresh unchanged files or add new files
+when the same path was absent locally and upstream. Your customizations,
+including line endings and deletions, stop the update for review.
+
+If the weekly job reports that it cannot publish a workflow, start from a
+clean branch and run the latest CLI locally.
+
+```bash
+npx --yes --package=@thallylabs/cli@latest thally starter update
+npx --yes --package=@thallylabs/cli@latest thally starter update --apply --require-complete
+git status --short
+git diff
+```
+
+For review items, compare your files with the pinned upstream copies in
+the output. Save your customizations before aligning files on that branch,
+then reapply the changes you want to keep after the update. Keep navigation
+checks on the isolated CLI and generate runtime sources before type-checking
+when CI skips install scripts. Review new files as well as tracked changes.
+Push the complete update with workflow write access and check the pull
+request's CI run before merging. Leave unrelated workflows alone.
+
 Maintainers update the generated runtime snapshot through the **Sync Thally
 runtime** workflow. CI rejects a changed pin without matching files, changed
 files without a matching pin, missing files, and stale runtime files.
